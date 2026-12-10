@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-132511-BA7C-hardin-a303956-three-column-binary-array-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that the following equality holds for every integer $n>8$.\n\n$$\n\\begin{aligned}\na(n) &= a(n-1)+2a(n-2)+3a(n-3)+2a(n-4) \\\\\n&\\quad -2a(n-5)-6a(n-6)-4a(n-7).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A303956 Conjecture on Three-Column Binary Arrays",
+          "value": "The recurrence determines every count from height $9$ onward using smaller counts of the same arrays."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n>8$，下列等式成立。\n\n$$\n\\begin{aligned}\na(n) &= a(n-1)+2a(n-2)+3a(n-3)+2a(n-4) \\\\\n&\\quad -2a(n-5)-6a(n-6)-4a(n-7).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A303956 猜想：三列二元数组计数的递推式",
+          "value": "该递推式用较低高度的同类数组数确定从高度 $9$ 起的每一项计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A303956, FORMULA, the sentence beginning “Empirical”. NAME defines the arrays, OFFSET starts at 1, and AUTHOR gives the attribution.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry presents the recurrence as empirical. The cited TrureTuring Lean theorem proves it for all heights in the stated range using the count of arrays defined by their local constraints.",
+        "revision": "4ad7d9305504f09af16f317e2dac6578cbedb877",
+        "sha256": "50bd8a8f042e9c49473f555f85f0cf557972bd6b7687aefd63429a684e4ad526"
+      },
+      "state": "preparing",
+      "target_digest": "7c86d44e0a41f9c0a2c4d11b09f557f8f4a68d4e71f6de5a3464162c21708a8b"
+    }
+  }
 }
