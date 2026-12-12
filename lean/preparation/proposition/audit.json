@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The height bound and seven lags keep all evaluated heights at least two, where the upper-left position exists.",
+      "clause": "arrays-and-root",
+      "conclusion": "Each array satisfies the root condition precisely when its bit in the upper-left position equals zero.",
+      "definitions": "The two elements of the finite entry type encode the bits zero and one, and row and column zero identify the upper-left position.",
+      "dependencies": "The array domain and corner condition use finite indices and the literal bit zero supplied by the imported library.",
+      "hypotheses": "The root condition applies to the row with value zero, which exists uniquely at every positive source height.",
+      "nonvacuity": "At every positive height the array whose entries are all zero satisfies the root condition and the local count rule.",
+      "quantifiers": "Each positive height determines all its rows, exactly three columns, and an entry at every position.",
+      "scope_and_credit": "The size, binary alphabet and fixed corner come from the NAME section in Hardin’s entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite indices exclude positions beyond the borders, and removing the cell itself leaves the available neighbors at each edge.",
+      "clause": "king-neighbors",
+      "conclusion": "The filter enumerates exactly the king-move neighbors whose bits differ from the cell under consideration.",
+      "definitions": "Two opposite inequalities per coordinate are equivalent to requiring an absolute difference of at most one.",
+      "dependencies": "The enumeration uses the standard finite grid and natural-number comparisons on the two coordinate projections.",
+      "hypotheses": "The filter requires distinct positions and unequal values after checking both coordinate distances.",
+      "nonvacuity": "The horizontal and vertical steps and the diagonal steps are included whenever their endpoints lie in the grid.",
+      "quantifiers": "For every cell the filter considers every candidate cell of the same finite grid, including boundary positions.",
+      "scope_and_credit": "Hardin’s NAME supplies king-move adjacency and the comparison of entries, with the same relation used at all positions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a corner only its in-bounds neighbors enter the cardinality, so five is unavailable there while the same rule applies.",
+      "clause": "local-restriction",
+      "conclusion": "At each cell the full count belongs to the given four-element set, so the permitted counts are precisely the four specified values.",
+      "definitions": "The cardinality counts grid positions retained by the unequal king-neighbor filter, with each such position counted once.",
+      "dependencies": "The local rule uses finite-set filtering, cardinality and membership over the specified four natural numbers.",
+      "hypotheses": "The exact permitted natural counts are zero, one, two and five, applied after selecting different-valued neighbors.",
+      "nonvacuity": "In the constant zero array every cell has zero unequal neighbors, which belongs to the permitted set.",
+      "quantifiers": "The local cardinality condition holds at every cell of each admissible array, including corners and edges.",
+      "scope_and_credit": "This allowed set and its cellwise application are part of Hardin’s NAME description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every height entering the recurrence has positive height and a finite set of three-column arrays.",
+      "clause": "array-count",
+      "conclusion": "The resulting integer is the number of admissible labelled arrays at that height, with one object per function.",
+      "definitions": "The natural cardinality of the subtype of admissible arrays is cast to an integer for use in the signed recurrence.",
+      "dependencies": "The library cardinality operation and its integer cast use only the previously defined admissibility predicate.",
+      "hypotheses": "The type restricts counted objects by the root and cellwise rules encoded in the admissibility predicate.",
+      "nonvacuity": "Each relevant subtype is finite and contains the constant zero array, so its integer cardinality genuinely counts admissible objects.",
+      "quantifiers": "For each height the count ranges over every array with entries at prescribed positions satisfying the conjunction of the two rules.",
+      "scope_and_credit": "The count corresponds to the arrays in Hardin’s NAME and takes its positive-height indexing from OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Height eight lies outside the implication, and at height nine the smallest lag index is two.",
+      "clause": "height-quantifier",
+      "conclusion": "Every height in that range is subject to the same equality of counts.",
+      "definitions": "Natural heights index the finite grids, and integer heights greater than eight have unique corresponding natural heights.",
+      "dependencies": "The natural-height inequality ensures that every natural subtraction in the indices agrees with ordinary integer subtraction.",
+      "hypotheses": "The strict inequality is the sole height hypothesis on the recurrence, and it first holds at height nine.",
+      "nonvacuity": "Height nine meets the bound and supplies a valid grid and seven well-defined earlier counts.",
+      "quantifiers": "The statement is universal over every integer height greater than eight, equivalently every natural height greater than eight.",
+      "scope_and_credit": "Hardin’s FORMULA gives the strict bound, and his OFFSET supports the positive indexing of the counted arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first height the seven lagged arguments range from eight down to two and the signed calculation takes place in the integers.",
+      "clause": "recurrence",
+      "conclusion": "The multipliers in lag order are one, two, three, two, minus two, minus six and minus four, yielding exactly Hardin’s equality.",
+      "definitions": "Each occurrence of the counting function means the independently specified integer cardinality at its written lag index.",
+      "dependencies": "Only integer addition, multiplication and subtraction are used on counts, with lag subtraction performed on natural heights.",
+      "hypotheses": "The recurrence is required at every height strictly greater than eight, where all seven lags refer to positive heights.",
+      "nonvacuity": "For the first eligible height and every later one all eight terms count finite admissible array sets.",
+      "quantifiers": "One equality relates each count at an arbitrary eligible height to the counts at all seven prescribed earlier heights.",
+      "scope_and_credit": "Hardin poses this complete formula as empirical, and the cited later Trureturing result proves the equality at every eligible height.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "737d41b76d290fbd7503b08f70db3cce483c4f3aea18f5292f86f331cf8214fd",
+  "repository": "lean4human/L4H-20261210-132511-BA7C-hardin-a303956-three-column-binary-array-recurrence",
+  "reviewer_operation": "site-review-dwS9SF34rc32Kp33Me-3L2LbTXUCqFYbzk6YMZy3cjc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS entry has one empirical formula. The bilingual frozen statements preserve its strict universal height bound and every signed lag term. The assumptions and target account for all parts of NAME and OFFSET through the finite binary grid, fixed upper-left bit, unequal king neighbors, local cardinality condition and independent integer count. AUTHOR attributes the entry to R. H. Hardin, and the separate fixed Trureturing declaration proves the same full assertion.",
+  "source_digest": "72624a89878c88a965b3ac2a0243708b3795e85743ee720aa80a1e0fd51a3470",
+  "target_id": "proposition"
+}
