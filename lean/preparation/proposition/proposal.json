@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, consider $n\\times 3$ arrays with entries in $\\{0,1\\}$ and upper-left entry $0$.",
+      "id": "arrays-and-root",
+      "lean_fragment": "def HardinA303956.Admissible {n : ℕ} (A : Fin n × Fin 3 → Fin 2) : Prop :=\n  (∀ i : Fin n, i.val = 0 → A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct cells are king-move neighbors when their row indices differ by at most $1$ and their column indices differ by at most $1$.",
+      "id": "king-neighbors",
+      "lean_fragment": "    (Finset.univ.filter (fun q : Fin n × Fin 3 =>\n      q ≠ p ∧ q.1.val ≤ p.1.val + 1 ∧ p.1.val ≤ q.1.val + 1 ∧\n      q.2.val ≤ p.2.val + 1 ∧ p.2.val ≤ q.2.val + 1 ∧ A q ≠ A p)).card ∈",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every cell, the number of its neighbors with a different entry must belong to $\\{0,1,2,5\\}$.",
+      "id": "local-restriction",
+      "lean_fragment": "  ∀ p : Fin n × Fin 3,\n    (Finset.univ.filter (fun q : Fin n × Fin 3 =>\n      q ≠ p ∧ q.1.val ≤ p.1.val + 1 ∧ p.1.val ≤ q.1.val + 1 ∧\n      q.2.val ≤ p.2.val + 1 ∧ p.2.val ≤ q.2.val + 1 ∧ A q ≠ A p)).card ∈\n        ({0, 1, 2, 5} : Finset ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count these arrays by their entries at fixed row and column positions.",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def HardinA303956.a (n : ℕ) : ℤ :=\n  (Nat.card {A : Fin n × Fin 3 → Fin 2 // HardinA303956.Admissible A} : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the following equality holds for every integer $n>8$.",
+      "id": "height-quantifier",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 8 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\na(n) &= a(n-1)+2a(n-2)+3a(n-3)+2a(n-4) \\\\\n&\\quad -2a(n-5)-6a(n-6)-4a(n-7).\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "    HardinA303956.a n =\n      HardinA303956.a (n - 1) + 2 * HardinA303956.a (n - 2) +\n      3 * HardinA303956.a (n - 3) + 2 * HardinA303956.a (n - 4) -\n      2 * HardinA303956.a (n - 5) - 6 * HardinA303956.a (n - 6) -\n      4 * HardinA303956.a (n - 7)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-875f5e45ba6aed56d3f4ad7229f86a7f511201cb",
+  "reading": {
+    "en": {
+      "contribution": "The target counts arrays with a zero in the upper-left corner in which every cell has zero, one, two or five different-valued king neighbors. It asserts Hardin’s signed recurrence at every height greater than eight.",
+      "credit": "R. H. Hardin stated the empirical recurrence in his entry in the On-Line Encyclopedia of Integer Sequences. The later cited Trureturing theorem proves the recurrence throughout that range.",
+      "motivation": "Hardin reported an empirical recurrence for rooted binary arrays with three columns. From height nine onward it gives each count from the counts at the previous seven heights.",
+      "statement": "Prove that the following equality holds for every integer $n>8$.\n\n$$\n\\begin{aligned}\na(n) &= a(n-1)+2a(n-2)+3a(n-3)+2a(n-4) \\\\\n&\\quad -2a(n-5)-6a(n-6)-4a(n-7).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A303956 Conjecture on Three-Column Binary Arrays"
+    },
+    "zh": {
+      "contribution": "目标按固定行列位置计数，要求左上角为零，且每个格子的异值王步邻格数是零、一、二或五。它要求 Hardin 给出的带符号递推式对每个大于八的高度成立。",
+      "credit": "R. H. Hardin 在《整数数列在线百科全书》的原条目中列出这一经验递推式。引文所指的 Trureturing 定理后来证明了该递推式在原范围内恒成立。",
+      "motivation": "Hardin 为左上角固定为零的三列二元数组记录了一个经验递推式。从高度九起，它用前七个高度的计数给出每一项。",
+      "statement": "证明对每个整数 $n>8$，下列等式成立。\n\n$$\n\\begin{aligned}\na(n) &= a(n-1)+2a(n-2)+3a(n-3)+2a(n-4) \\\\\n&\\quad -2a(n-5)-6a(n-6)-4a(n-7).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A303956 猜想：三列二元数组计数的递推式"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-132511-BA7C-hardin-a303956-three-column-binary-array-recurrence",
+  "review_scope": {
+    "boundary_cases": "The first eligible height is nine and the smallest lag index there is two. Boundary cells have precisely the in-grid neighbors used by the same king rule.",
+    "correspondence": {
+      "conclusion": "The count at the chosen height equals the same signed linear combination of counts at the previous seven heights as printed in the source.",
+      "correspondence": "The array type, filtered neighbor cardinality, subtype cardinality, strict height range and signed coefficients give direct counterparts to all parts of the original question.",
+      "definitions": "A finite rectangular grid has three columns, binary entries, a zero upper-left bit and a cellwise condition on different-valued king neighbors.",
+      "hypotheses": "The four admissible neighbor counts and fixed corner define the counted objects. The recurrence has the sole height condition that the height exceed eight.",
+      "reviewer": "site-review-dwS9SF34rc32Kp33Me-3L2LbTXUCqFYbzk6YMZy3cjc",
+      "scope": "The whole recurrence in the FORMULA section is covered. NAME and OFFSET specify its counts and AUTHOR identifies Hardin. The later fixed theorem is prior solution evidence.",
+      "source_statement": "Hardin’s empirical formula specifies the exact seven-lag equality for the sequence of rooted binary arrays at every height greater than eight."
+    },
+    "dependencies": "The frozen statement uses Mathlib for finite indices, filtering and cardinalities. The separate proof candidate cites a fixed Trureturing theorem.",
+    "domains": "Heights satisfying the strict bound can be represented by natural numbers. Counts are natural cardinalities with an integer cast for the signed arithmetic.",
+    "nonvacuity": "Height nine satisfies the guard, and all-zero arrays supply admissible objects at all positive heights entering the equation.",
+    "preparer": "site-publication-875f5e45ba6aed56d3f4ad7229f86a7f511201cb",
+    "reviewer": "site-review-dwS9SF34rc32Kp33Me-3L2LbTXUCqFYbzk6YMZy3cjc",
+    "source_sha256": "72624a89878c88a965b3ac2a0243708b3795e85743ee720aa80a1e0fd51a3470",
+    "target_digest": "7c86d44e0a41f9c0a2c4d11b09f557f8f4a68d4e71f6de5a3464162c21708a8b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A303956, FORMULA, the sentence beginning “Empirical”. NAME defines the arrays, OFFSET starts at 1, and AUTHOR gives the attribution.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry presents the recurrence as empirical. The cited TrureTuring Lean theorem proves it for all heights in the stated range using the count of arrays defined by their local constraints.",
+    "revision": "875f5e45ba6aed56d3f4ad7229f86a7f511201cb",
+    "sha256": "72624a89878c88a965b3ac2a0243708b3795e85743ee720aa80a1e0fd51a3470"
+  },
+  "source_digest": "72624a89878c88a965b3ac2a0243708b3795e85743ee720aa80a1e0fd51a3470",
+  "sources": {
+    "README.md": {
+      "sha256": "72624a89878c88a965b3ac2a0243708b3795e85743ee720aa80a1e0fd51a3470"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef HardinA303956.Admissible {n : ℕ} (A : Fin n × Fin 3 → Fin 2) : Prop :=\n  (∀ i : Fin n, i.val = 0 → A (i, 0) = 0) ∧\n  ∀ p : Fin n × Fin 3,\n    (Finset.univ.filter (fun q : Fin n × Fin 3 =>\n      q ≠ p ∧ q.1.val ≤ p.1.val + 1 ∧ p.1.val ≤ q.1.val + 1 ∧\n      q.2.val ≤ p.2.val + 1 ∧ p.2.val ≤ q.2.val + 1 ∧ A q ≠ A p)).card ∈\n        ({0, 1, 2, 5} : Finset ℕ)\n\nnoncomputable def HardinA303956.a (n : ℕ) : ℤ :=\n  (Nat.card {A : Fin n × Fin 3 → Fin 2 // HardinA303956.Admissible A} : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 8 < n →\n    HardinA303956.a n =\n      HardinA303956.a (n - 1) + 2 * HardinA303956.a (n - 2) +\n      3 * HardinA303956.a (n - 3) + 2 * HardinA303956.a (n - 4) -\n      2 * HardinA303956.a (n - 5) - 6 * HardinA303956.a (n - 6) -\n      4 * HardinA303956.a (n - 7)\n",
+    "state": "preparing",
+    "target_digest": "7c86d44e0a41f9c0a2c4d11b09f557f8f4a68d4e71f6de5a3464162c21708a8b"
+  },
+  "target_id": "proposition"
+}
